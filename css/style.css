@@ -1,0 +1,109 @@
+/* Gwella Mentoring CSS (same as starter design) */
+/* Gwella Mentoring – minimalist, accessible, responsive design */
+:root{
+  --teal-600:#0d9488;
+  --teal-400:#2dd4bf;
+  --cyan-400:#22d3ee;
+  --amber-500:#f59e0b;
+  --slate-900:#0f172a;
+  --slate-700:#334155;
+  --slate-600:#475569;
+  --slate-100:#f1f5f9;
+  --slate-50:#f8fafc;
+  --white:#ffffff;
+
+  --radius:14px;
+  --shadow:0 6px 24px rgba(2, 6, 23, .08);
+  --container: min(1120px, 92vw);
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: var(--font);
+  color: var(--slate-900);
+  line-height:1.6;
+  background: var(--slate-50);
+}
+
+a{color: var(--teal-600); text-decoration: none}
+a:hover{text-decoration: underline}
+img{max-width:100%; display:block}
+
+.container{width: var(--container); margin-inline:auto;}
+
+.skip-link{
+  position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;
+}
+.skip-link:focus{left: 1rem; top:1rem; width:auto; height:auto; background: var(--slate-900); color: var(--white); padding:.5rem .75rem; border-radius:.5rem; z-index:1000}
+
+.site-header{
+  background: var(--white);
+  position: sticky; top:0; z-index: 20;
+  border-bottom:1px solid #e5e7eb;
+}
+.header-inner{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.75rem 0}
+.brand{display:flex; gap:.6rem; align-items:center; font-weight:800; letter-spacing:.2px}
+.brand-name{color: var(--slate-900);}
+.nav-toggle{display:none; background:none; border:1px solid #e5e7eb; padding:.4rem .6rem; border-radius:.5rem; font-size:1.1rem}
+.site-nav ul{display:flex; gap:1rem; list-style:none; margin:0; padding:0}
+.site-nav a{padding:.5rem .75rem; border-radius:.5rem}
+.site-nav a:hover{background: var(--slate-100); text-decoration:none}
+.btn{display:inline-block; background: var(--teal-600); color: var(--white); padding:.75rem 1rem; border-radius:.7rem; box-shadow: var(--shadow); border:none}
+.btn:hover{filter:brightness(.95); text-decoration:none}
+.btn-outline{background:transparent; color:var(--teal-600); border:2px solid var(--teal-600); box-shadow:none}
+btn-small{padding:.5rem .75rem; font-size:.95rem}
+
+.hero{
+  background: radial-gradient(1200px 400px at 10% -10%, var(--cyan-400), transparent 60%),
+              radial-gradient(900px 400px at 110% 10%, var(--amber-500), transparent 50%);
+}
+hero-inner{display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:2rem; padding: clamp(2rem, 6vw, 4rem) 0}
+.hero-copy h1{font-size: clamp(2rem, 2.5rem + 1vw, 3rem); margin:.2rem 0}
+.lead{font-size:1.2rem; color: var(--slate-700);}
+.hero-points{margin:.75rem 0 1.5rem 1rem}
+.hero-art{aspect-ratio: 1/1; background: var(--white); border-radius: var(--radius); padding:1rem; box-shadow: var(--shadow)}
+
+.section{padding: clamp(2rem, 6vw, 4rem) 0}
+.section.alt{background: var(--white)}
+
+.grid{display:grid; gap:1.25rem}
+.grid-3{grid-template-columns: repeat(3, 1fr)}
+.cards .card{background: var(--white); border-radius: var(--radius); padding:1rem 1.25rem; box-shadow: var(--shadow); border:1px solid #e5e7eb;}
+
+.stats{display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; text-align:center; margin:1rem 0}
+.stat{display:block; font-weight:800; font-size: clamp(1.6rem, 1.3rem + 1.8vw, 2.6rem)}
+.label{display:block; color: var(--slate-600)}
+
+.card.highlight{border-left:6px solid var(--amber-500)}
+
+.narrow{width: min(760px, 90vw)}
+
+.form{display:grid; gap:1rem}
+.form-row{display:grid; gap:.25rem}
+input, textarea{
+  font: inherit; padding:.7rem .8rem; border-radius:.6rem; border:1px solid #cbd5e1; background: var(--white);
+}
+input:focus, textarea:focus{outline:2px solid var(--teal-400); border-color: var(--teal-400)}
+.error{color:#b91c1c; font-size:.9rem; min-height:1.2em}
+
+.site-footer{background: var(--slate-900); color: var(--slate-100); padding:3rem 0; margin-top: 2rem}
+.site-footer a{color: var(--cyan-400)}
+.footer-links{list-style:none; padding:0; margin:0}
+.footer-links li{margin:.25rem 0}
+.footer-title{margin-top:0}
+
+.small{font-size:.9rem; color: var(--slate-600);}
+code{background:#eef2ff; padding:.1rem .3rem; border-radius:.3rem}
+
+@media (max-width: 860px){
+  .hero-inner{grid-template-columns:1fr; text-align:center}
+  .hero-art{order:-1}
+  .grid-3{grid-template-columns: 1fr}
+  .site-nav{display:none; position:absolute; right:1rem; top:3.5rem; background:var(--white); padding:.75rem; border:1px solid #e5e7eb; border-radius:.7rem; box-shadow: var(--shadow)}
+  .site-nav.open{display:block}
+  .nav-toggle{display:block}
+  .site-nav ul{flex-direction:column; align-items:flex-start}
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Gwella Mentoring logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#g)"/>
+  <g transform="translate(40,54)" fill="#fff">
+    <path d="M24 92c0-40 32-72 72-72s72 32 72 72h-24c0-26.5-21.5-48-48-48s-48 21.5-48 48H24z" opacity=".95"/>
+    <circle cx="96" cy="108" r="16"/>
+    <path d="M60 132h72a20 20 0 0 1 20 20v4H40v-4a20 20 0 0 1 20-20z" opacity=".9"/>
+  </g>
+</svg>
